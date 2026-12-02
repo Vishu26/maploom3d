@@ -1,0 +1,159 @@
+{
+  "location": {
+    "label": "Delft, Netherlands",
+    "country": "nl",
+    "centerLatLon": [
+      52.0117085,
+      4.3591943
+    ],
+    "radiusM": 95
+  },
+  "createdUTC": "2026-12-02T06:50:29+00:00",
+  "catalogChecks": [
+    {
+      "provider": "OpenTopography",
+      "url": "https://portal.opentopography.org/API/otCatalog?minx=4.357806235422771&miny=52.010854145654456&maxx=4.360582364577226&maxy=52.01256285434554&outputFormat=json&detail=true&include_federated=true",
+      "status": "searched",
+      "returned": 18,
+      "moreResultsAvailable": false
+    },
+    {
+      "provider": "ArcGIS open-data catalogs",
+      "url": "https://www.arcgis.com/sharing/rest/search?f=json&bbox=4.3578062%2C52.0108541%2C4.3605824%2C52.0125629&num=40&q=%28lidar+OR+DTM+OR+%22bare+earth%22+OR+%22point+cloud%22+OR+%22digital+terrain+model%22+OR+%22hoogtebestand%22+OR+%22modelo+digital+do+terreno%22%29+AND+%28type%3A%22Image+Service%22+OR+type%3A%22LiDAR%22+OR+type%3A%22Scene+Service%22+OR+type%3A%22Data%22+OR+type%3A%22Document+Link%22%29",
+      "status": "searched",
+      "returned": 40,
+      "moreResultsAvailable": true
+    },
+    {
+      "provider": "ArcGIS overhead imagery",
+      "url": "https://www.arcgis.com/sharing/rest/search?f=json&bbox=4.3578062%2C52.0108541%2C4.3605824%2C52.0125629&num=60&q=%28orthophoto+OR+orthoimagery+OR+aerial+OR+orthophotographie+OR+ortofoto+OR+luchtfoto+OR+%22satellite+imagery%22%29+AND+%28type%3A%22Image+Service%22+OR+type%3A%22Map+Service%22+OR+type%3A%22Imagery+Layer%22%29",
+      "status": "searched",
+      "returned": 60,
+      "moreResultsAvailable": true
+    },
+    {
+      "provider": "Planetary Computer sentinel-2-l2a",
+      "url": "https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-2-l2a&bbox=4.3578062%2C52.0108541%2C4.3605824%2C52.0125629&limit=15",
+      "status": "searched",
+      "returned": 15,
+      "moreResultsAvailable": true
+    },
+    {
+      "provider": "PDOK national RGB orthophotos",
+      "url": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0?service=WMS&request=GetCapabilities",
+      "status": "searched",
+      "returned": 18,
+      "moreResultsAvailable": false
+    },
+    {
+      "provider": "Dutch national elevation survey (AHN)",
+      "url": "https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/dtm_05m.xml",
+      "status": "searched",
+      "returned": 1,
+      "moreResultsAvailable": false
+    },
+    {
+      "provider": "Panoramax",
+      "url": "https://api.panoramax.xyz/api/search?bbox=4.3578062%2C52.0108541%2C4.3605824%2C52.0125629&limit=24",
+      "status": "searched",
+      "returned": 24,
+      "moreResultsAvailable": false
+    },
+    {
+      "provider": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org/w/api.php?action=query&generator=geosearch&ggscoord=52.0117085%7C4.3591943&ggsradius=135&ggsnamespace=6&ggslimit=30&prop=imageinfo%7Ccoordinates&iiprop=url%7Cmime%7Csize%7Cextmetadata&iiextmetadatafilter=LicenseShortName%7CArtist%7CDateTimeOriginal%7CLicenseUrl&format=json",
+      "status": "searched",
+      "returned": 30,
+      "moreResultsAvailable": true
+    },
+    {
+      "provider": "Internet Archive",
+      "url": "https://archive.org/advancedsearch.php?q=mediatype%3Amovies+AND+%28title%3A%22Delft%22+OR+subject%3A%22Delft%22%29&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&fl%5B%5D=creator&fl%5B%5D=licenseurl&rows=12&output=json",
+      "status": "searched",
+      "returned": 12,
+      "moreResultsAvailable": true
+    }
+  ],
+  "selection": {
+    "ground": "AHN 0.5 m bare-earth DTM in NAP",
+    "pointCloud": "3DBAG LoD 2.2 fits to AHN; retained measured roof planes and heights.",
+    "overhead": {
+      "detail": "PDOK 2024 HR RGB, 0.08 m working pixel",
+      "recent": "PDOK 2026 HR RGB, checked against the Sentinel-2 L2A acquisition below.",
+      "satellite": {
+        "title": "S2A_MSIL2A_20261127T105321_R051_T31UET_20261127T172953",
+        "date": "2026-11-27T10:53:21.024000Z",
+        "source": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-2-l2a/items/S2A_MSIL2A_20261127T105321_R051_T31UET_20261127T172953",
+        "clearFraction": 1.0,
+        "size": [
+          19,
+          19
+        ],
+        "nativeMetres": 10
+      },
+      "changes": [
+        "Newer flat roof finish on the north side, updated only within its interior.",
+        "The market stalls and tower scaffolding on the 2026 aerial were temporary. The permanent ground uses the August street photograph."
+      ]
+    },
+    "rationale": "Both overhead surveys registered to WGS84 before local sampling. The 19 by 19 satellite crop checks district-scale change."
+  },
+  "visualEvidence": [
+    {
+      "feature": "Markt street frontages",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:360_Panorama_Markt_-_panoramio.jpg",
+      "camera": "cylinder",
+      "videoSeconds": null,
+      "observation": "Registered to mapped wall planes using the controls in the example recipe."
+    },
+    {
+      "feature": "Nieuwe Kerk west tower base",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Kirka_Delft.jpg",
+      "camera": "plane",
+      "videoSeconds": null,
+      "observation": "Registered to mapped wall planes using the controls in the example recipe."
+    },
+    {
+      "feature": "South side of Markt, upper shopfronts",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:Walking_in_DELFT_-_Netherlands_-_4K_60fps_(UHD).webm",
+      "camera": "plane",
+      "videoSeconds": 902,
+      "observation": "Registered to mapped wall planes using the controls in the example recipe."
+    },
+    {
+      "feature": "Stadhuis and Markt frontage",
+      "sourceURL": "https://commons.wikimedia.org/wiki/File:2026-08-07_Delft_32.jpg",
+      "observation": "August 2026 photograph used for paving and as a separate site check for the 2014 façade and 2019 footage."
+    },
+    {
+      "feature": "South row, Markt shops and upper windows",
+      "sourceURL": "https://api.panoramax.xyz/api/collections/c9235cf0-5cbc-489e-a052-e40f50ad9575/items/68cdade8-7ccb-42a5-8e5f-bc9739e85c17",
+      "acquired": "2025-10-24",
+      "observation": "Full-resolution façade crop calibrated to 3DBAG corners. Excluded foreground obstructions using image-space polygons."
+    },
+    {
+      "feature": "South elevation around the fish shop, Thai restaurant and Inca Mania",
+      "sourceURL": "https://api.panoramax.xyz/api/collections/c9235cf0-5cbc-489e-a052-e40f50ad9575/items/0ef362d8-0ff7-495c-9b6f-8e45544e6b82",
+      "acquired": "2025-10-24",
+      "observation": "Full-resolution façade crop calibrated to 3DBAG corners. Excluded foreground obstructions using image-space polygons."
+    },
+    {
+      "feature": "Café De Engel and the north terraces",
+      "sourceURL": "https://api.panoramax.xyz/api/collections/c9235cf0-5cbc-489e-a052-e40f50ad9575/items/7f7dffa1-b446-4b90-83c1-78ec2c8a016c",
+      "acquired": "2025-10-24",
+      "observation": "Full-resolution façade crop calibrated to 3DBAG corners. Excluded foreground obstructions using image-space polygons."
+    },
+    {
+      "feature": "North elevation, west of the corner",
+      "sourceURL": "https://api.panoramax.xyz/api/collections/438249c1-d684-4344-90a3-f228b0c557e6/items/35c9a921-d91c-40fe-a9b3-3d00a7e35037",
+      "acquired": "2025-10-24",
+      "observation": "Full-resolution façade crop calibrated to 3DBAG corners. Excluded foreground obstructions using image-space polygons."
+    },
+    {
+      "feature": "Corner shopfronts and upper window surrounds",
+      "sourceURL": "https://api.panoramax.xyz/api/collections/438249c1-d684-4344-90a3-f228b0c557e6/items/5ded1a5e-4165-493c-9492-16610804f335",
+      "acquired": "2025-10-24",
+      "observation": "Full-resolution façade crop calibrated to 3DBAG corners. Excluded foreground obstructions using image-space polygons."
+    }
+  ]
+}

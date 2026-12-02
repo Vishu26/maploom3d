@@ -1,0 +1,18 @@
+Maploom3D uses the single-player presentation, bicycle, controls, atmospheric scattering and branching tree models developed for WashU Simulator by Vishu26.
+https://vishu26.github.io/washusim/
+
+Traveler mesh, clothing, skin and hair maps and locomotion clips adapted from Microsoft Rocketbox (Male_Adult_06). Copyright (c) 2020 Microsoft, MIT. Conversion, jump and cycling poses and foot placement adapted for Maploom3D. See assets/avatar/LICENSE.txt.
+https://github.com/microsoft/Microsoft-Rocketbox
+
+Three.js r160, GLTFLoader and BufferGeometryUtils are MIT licensed. See vendor/THREE-LICENSE.txt.
+https://github.com/mrdoob/three.js
+
+Sky, surface and foliage images are resized or masked adaptations of Poly Haven assets (CC0). Sources include Kloofendal 48d Partly Cloudy Pure Sky, Leafy Grass, Pebble Embedded Pavement, Asphalt 04, Roof Slates 02, Red Brick 03, Bark Brown 02, Tree Small 02, Jacaranda Tree and Fir Tree 01.
+https://polyhaven.com/license
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+
+OSM features © OpenStreetMap contributors, ODbL 1.0. The adapted geographic data is supplied in world.json. See sources.json and TERRAIN-CREDITS.txt for the selected terrain source and local assets.
+https://www.openstreetmap.org/copyright
+
+Scenes built with live weather use Open-Meteo model data, CC BY 4.0. Review service terms when enabling hosted weather access.
+https://open-meteo.com/en/terms

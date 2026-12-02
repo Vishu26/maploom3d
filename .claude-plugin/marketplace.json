@@ -1,0 +1,14 @@
+{
+  "name": "maploom3d",
+  "owner": {
+    "name": "Vishu26"
+  },
+  "plugins": [
+    {
+      "name": "maploom3d",
+      "source": "./plugins/maploom3d",
+      "description": "Build a walkable 3D scene from a real location."
+    }
+  ],
+  "description": "Build walkable simulations of real places from maps, surveys and street-level evidence."
+}

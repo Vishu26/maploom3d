@@ -1,0 +1,43 @@
+{
+  "color": "../paving/color.webp",
+  "normal": "../paving/normal.webp",
+  "repeatM": [
+    2.5,
+    3.88
+  ],
+  "bearing": 329,
+  "source": "https://commons.wikimedia.org/wiki/File:2026-08-07_Delft_32.jpg",
+  "credit": "Szilas, 2026-08-07 Delft 32, CC BY 4.0. Ground crop rectified, tiled and relief estimated from luminance. https://creativecommons.org/licenses/by/4.0/",
+  "regions": [
+    [
+      [
+        -77,
+        17
+      ],
+      [
+        42,
+        -55
+      ],
+      [
+        64,
+        -55
+      ],
+      [
+        80,
+        -18
+      ],
+      [
+        74,
+        -10
+      ],
+      [
+        -46,
+        68
+      ],
+      [
+        -53,
+        70
+      ]
+    ]
+  ]
+}

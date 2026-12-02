@@ -1,0 +1,13 @@
+{
+  "name": "maploom3d",
+  "version": "1.0.0",
+  "description": "Build and refine walkable real places from surveys, street photography and footage.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Maploom3D",
+    "shortDescription": "Build and refine a walkable 3D place",
+    "developerName": "Vishu26",
+    "websiteURL": "https://github.com/Vishu26/maploom3d",
+    "logo": "./assets/icon.png"
+  }
+}

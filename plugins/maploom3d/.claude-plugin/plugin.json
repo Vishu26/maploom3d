@@ -1,0 +1,10 @@
+{
+  "name": "maploom3d",
+  "version": "1.0.0",
+  "description": "Autonomously build and iteratively refine walkable real-world places from surveys, street photography and footage.",
+  "author": {
+    "name": "Vishu26"
+  },
+  "homepage": "https://github.com/Vishu26/maploom3d",
+  "license": "MIT"
+}

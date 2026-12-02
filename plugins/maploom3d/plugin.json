@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "maploom3d",
+  "version": "1.0.0",
+  "description": "Autonomously build and iteratively refine walkable real-world places from surveys, street photography and footage.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Maploom3D",
+        "shortDescription": "Turn a real place into a walkable 3D world",
+        "developerName": "Vishu26",
+        "websiteURL": "https://github.com/Vishu26/maploom3d",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

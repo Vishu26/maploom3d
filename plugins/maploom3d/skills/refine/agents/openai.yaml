@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refine a Maploom3D Scene"
+  short_description: "Improve an existing simulation in repeatable visual passes"
+  default_prompt: "Use $refine on my existing Maploom3D scene. Address the changes I describe, inspect the walk for other visible defects, make the repairs, and verify both."

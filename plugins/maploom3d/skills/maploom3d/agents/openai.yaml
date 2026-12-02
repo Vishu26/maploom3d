@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maploom3D"
+  short_description: "Turn a real place into a walkable 3D world"
+  default_prompt: "Use $maploom3d to build a walkable 3D simulation of a real place."

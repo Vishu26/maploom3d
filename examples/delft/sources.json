@@ -1,0 +1,267 @@
+{
+  "title": "Markt, Delft",
+  "centerLatLon": [
+    52.0117085,
+    4.3591943
+  ],
+  "radiusM": 95,
+  "boundsWSEN": [
+    [
+      4.357806235422771,
+      52.010854145654456,
+      4.360582364577226,
+      52.01256285434554
+    ]
+  ],
+  "axes": "metres; +X east, +Y up, +Z south",
+  "featureCounts": {
+    "building": 200,
+    "water": 5,
+    "lines": 39,
+    "pointFeatures": 20
+  },
+  "heightSources": {
+    "typology-estimate": 97,
+    "osm-height": 8,
+    "levels-estimate": 95
+  },
+  "terrain": {
+    "size": 383,
+    "datumOffsetM": 0.934,
+    "mode": "survey DEM",
+    "sourceCRS": "EPSG:28992",
+    "sourcePixelSize": [
+      0.5,
+      0.5
+    ],
+    "sourceHorizontalUnit": "metre",
+    "interpolatedSamples": 86397,
+    "maxFillDistanceM": 40.0,
+    "elevationUnitToM": 1,
+    "sceneSpacingM": 0.4974
+  },
+  "skippedGeometry": {
+    "incomplete-relations": 1
+  },
+  "inputs": [
+    {
+      "layer": "OpenStreetMap",
+      "source": "https://api.openstreetmap.org/api/0.6/map?bbox=4.35780624,52.01085415,4.36058236,52.01256285",
+      "snapshotTime": "2026-12-02T06:28:14+00:00",
+      "sha256": "8066ca48529c5bbf82cf54e34d9607fc10668edc8f3c72e8a9467c39130aee17"
+    },
+    {
+      "layer": "survey DEM",
+      "source": "https://service.pdok.nl/rws/actueel-hoogtebestand-nederland/atom/downloads/dtm_05m/M_37EN1.tif",
+      "credit": "Rijkswaterstaat, AHN 0.5 m DTM, CC0; heights in metres NAP.",
+      "sha256": "19831b861991c50cdb5e9eb9cdab1e0e566ff510f5f7df0c8e5fe41358870fee"
+    },
+    {
+      "layer": "CityJSON survey",
+      "source": "https://api.3dbag.nl/collections/pand/items?bbox=84315,447428,84535,447648",
+      "snapshotTime": "2026-12-02T07:04:39+00:00",
+      "sha256": "c544b8362c754ab1e87be85faf7bbb5b08cd6cc3a8f200e1d0d7a720c6cc04a9"
+    },
+    {
+      "layer": "CityJSON survey",
+      "source": "https://api.3dbag.nl/collections/pand/items?bbox=84315,447428,84535,447648",
+      "snapshotTime": "2026-12-02T07:08:40+00:00",
+      "sha256": "400df4573e3b6fd68da72205e1a2ba016ea72f1c6d44a734a532bc3064e1438c"
+    },
+    {
+      "layer": "CityJSON survey",
+      "source": "https://api.3dbag.nl/collections/pand/items?bbox=84315,447428,84535,447648",
+      "snapshotTime": "2026-12-02T07:08:42+00:00",
+      "sha256": "51309c88b71d1d8417834952273c0df429e197a2ea0da34cd791c2ddc7deb918"
+    },
+    {
+      "layer": "CityJSON survey",
+      "source": "https://api.3dbag.nl/collections/pand/items?bbox=84315,447428,84535,447648",
+      "snapshotTime": "2026-12-02T07:08:44+00:00",
+      "sha256": "53ae52057fc0efa260cf77c7fe9f25e022323ed8825e97c0a745dc4bc3800b43"
+    },
+    {
+      "layer": "CityJSON survey",
+      "source": "https://api.3dbag.nl/collections/pand/items?bbox=84315,447428,84535,447648",
+      "snapshotTime": "2026-12-02T07:08:46+00:00",
+      "sha256": "d4e9ce177a53ca8ba0dddf504027261eb7bac99fe1b08c9a0b5b762b0e8bdf68"
+    },
+    {
+      "layer": "CityJSON survey",
+      "source": "https://api.3dbag.nl/collections/pand/items?bbox=84315,447428,84535,447648",
+      "snapshotTime": "2026-12-02T07:08:47+00:00",
+      "sha256": "42dfc6c557c4a610140485495ca8d36188735f21c16ae8c7c5eeabf3396d34c0"
+    }
+  ],
+  "cartography": "OSM data © OpenStreetMap contributors, ODbL 1.0; https://www.openstreetmap.org/copyright",
+  "notes": [
+    "OSM heights without an explicit height tag are estimates. Survey and landmark coverage is recorded below."
+  ],
+  "cityModel": {
+    "parts": 202,
+    "replacedFootprints": 200,
+    "verticalOffsetM": 0,
+    "source": "https://api.3dbag.nl/collections/pand/items?bbox=84315,447428,84535,447648",
+    "credit": "3DBAG, 3DGI and TU Delft, CC BY 4.0. https://docs.3dbag.nl/en/copyright/"
+  },
+  "paving": {
+    "credit": "Szilas, 2026-08-07 Delft 32, CC BY 4.0. Ground crop rectified, tiled and relief estimated from luminance. https://creativecommons.org/licenses/by/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2026-08-07_Delft_32.jpg",
+    "repeatM": [
+      2.5,
+      3.88
+    ]
+  },
+  "titlePhotoCredit": "Szilas, 2026-08-07 Delft 32, CC BY 4.0. https://commons.wikimedia.org/wiki/File:2026-08-07_Delft_32.jpg",
+  "landmarks": [
+    {
+      "name": "Stadhuis van Delft",
+      "credit": "Stadhuis modeled from the 3DBAG envelope (3DGI / TU Delft, CC BY 4.0) and W. Bulach, 00 8536 Delft - Niederlande, CC BY-SA 4.0. Mesh and texture adaptation CC BY-SA 4.0. Side and rear finishes inferred. https://commons.wikimedia.org/wiki/File:00_8536_Delft_-_Niederlande.jpg",
+      "replaces": [
+        "way/209351406"
+      ]
+    },
+    {
+      "name": "Nieuwe Kerk lantern and spire",
+      "credit": "Upper Nieuwe Kerk reconstructed from front elevation, public-domain Kirka Delft by Olavfin. Other sides and intermediate heights inferred. https://commons.wikimedia.org/wiki/File:Kirka_Delft.jpg",
+      "replaces": []
+    }
+  ],
+  "streetViews": {
+    "wallPatches": 238,
+    "sources": [
+      {
+        "name": "Markt street frontages",
+        "source": "https://commons.wikimedia.org/wiki/File:360_Panorama_Markt_-_panoramio.jpg",
+        "credit": "Cor2701, 360 Panorama Markt - panoramio.jpg, CC BY 3.0. https://creativecommons.org/licenses/by/3.0",
+        "date": "Taken on 29 July 2012",
+        "wallPatches": 233,
+        "sourceSizePx": [
+          6400,
+          560
+        ],
+        "medianUsablePixelsPerMetre": 13.0
+      },
+      {
+        "name": "Nieuwe Kerk west tower base",
+        "source": "https://commons.wikimedia.org/wiki/File:Kirka_Delft.jpg",
+        "credit": "Olavfin, Kirka Delft.jpg, Public domain.",
+        "date": null,
+        "wallPatches": 3,
+        "sourceSizePx": [
+          1075,
+          1651
+        ],
+        "medianUsablePixelsPerMetre": 16.6
+      },
+      {
+        "name": "South side of Markt, upper shopfronts",
+        "source": "https://commons.wikimedia.org/wiki/File:Walking_in_DELFT_-_Netherlands_-_4K_60fps_(UHD).webm",
+        "credit": "POPtravel, Walking in DELFT – Netherlands. CC BY 3.0. https://creativecommons.org/licenses/by/3.0/",
+        "date": "2019-07-16",
+        "seconds": 902,
+        "wallPatches": 4,
+        "sourceSizePx": [
+          1920,
+          1080
+        ],
+        "medianUsablePixelsPerMetre": 37.1
+      },
+      {
+        "name": "South row, Markt shops and upper windows",
+        "source": "https://api.panoramax.xyz/api/collections/c9235cf0-5cbc-489e-a052-e40f50ad9575/items/68cdade8-7ccb-42a5-8e5f-bc9739e85c17",
+        "credit": "Robot8A, Panoramax, CC BY-SA 4.0. Cropped and rectified. https://creativecommons.org/licenses/by-sa/4.0/",
+        "date": "2025-10-24",
+        "wallPatches": 16,
+        "sourceSizePx": [
+          4032,
+          3024
+        ],
+        "medianUsablePixelsPerMetre": 63.2
+      },
+      {
+        "name": "South elevation around the fish shop, Thai restaurant and Inca Mania",
+        "source": "https://api.panoramax.xyz/api/collections/c9235cf0-5cbc-489e-a052-e40f50ad9575/items/0ef362d8-0ff7-495c-9b6f-8e45544e6b82",
+        "credit": "Robot8A, Panoramax, CC BY-SA 4.0. Cropped and rectified. https://creativecommons.org/licenses/by-sa/4.0/",
+        "date": "2025-10-24",
+        "wallPatches": 15,
+        "sourceSizePx": [
+          4032,
+          3024
+        ],
+        "medianUsablePixelsPerMetre": 102.6
+      },
+      {
+        "name": "Café De Engel and the north terraces",
+        "source": "https://api.panoramax.xyz/api/collections/c9235cf0-5cbc-489e-a052-e40f50ad9575/items/7f7dffa1-b446-4b90-83c1-78ec2c8a016c",
+        "credit": "Robot8A, Panoramax, CC BY-SA 4.0. Cropped and rectified. https://creativecommons.org/licenses/by-sa/4.0/",
+        "date": "2025-10-24",
+        "wallPatches": 11,
+        "sourceSizePx": [
+          4032,
+          3024
+        ],
+        "medianUsablePixelsPerMetre": 83.1
+      },
+      {
+        "name": "North elevation, west of the corner",
+        "source": "https://api.panoramax.xyz/api/collections/438249c1-d684-4344-90a3-f228b0c557e6/items/35c9a921-d91c-40fe-a9b3-3d00a7e35037",
+        "credit": "Robot8A, Panoramax, CC BY-SA 4.0. Cropped and rectified. https://creativecommons.org/licenses/by-sa/4.0/",
+        "date": "2025-10-24",
+        "wallPatches": 22,
+        "sourceSizePx": [
+          4032,
+          3024
+        ],
+        "medianUsablePixelsPerMetre": 68.2
+      },
+      {
+        "name": "Corner shopfronts and upper window surrounds",
+        "source": "https://api.panoramax.xyz/api/collections/438249c1-d684-4344-90a3-f228b0c557e6/items/5ded1a5e-4165-493c-9492-16610804f335",
+        "credit": "Robot8A, Panoramax, CC BY-SA 4.0. Cropped and rectified. https://creativecommons.org/licenses/by-sa/4.0/",
+        "date": "2025-10-24",
+        "wallPatches": 10,
+        "sourceSizePx": [
+          4032,
+          3024
+        ],
+        "medianUsablePixelsPerMetre": 89.3
+      }
+    ]
+  },
+  "buildingCoverage": {
+    "mappedFootprints": 200,
+    "surveyParts": 202,
+    "authoredLandmarks": 2,
+    "fallbackFootprints": 0
+  },
+  "overhead": {
+    "detail": {
+      "source": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0",
+      "acquired": "2024",
+      "credit": "Landelijke Voorziening Beeldmateriaal / PDOK, 2024 HR RGB orthophoto, CC BY.",
+      "sourceCRS": "EPSG:28992",
+      "inputPixelM": 0.0797,
+      "sha256": "d83398acdfacc139bcd481f5e0f8996033647ade5364426cd5dc986df1a319ce"
+    },
+    "appliedTo": "both",
+    "textureSize": [
+      2383,
+      2383
+    ],
+    "textureSpacingM": 0.0797,
+    "recent": {
+      "source": "https://service.pdok.nl/hwh/luchtfotorgb/wms/v1_0",
+      "acquired": "2026",
+      "credit": "2026 HR RGB, Landelijke Voorziening Beeldmateriaal / PDOK, CC BY.",
+      "sourceCRS": "EPSG:28992",
+      "inputPixelM": 0.0797,
+      "sha256": "934cb7cf7aed6ddb3093954203b0b82d804bba734fc0c27ffbd015c4a695acc2"
+    },
+    "changeMaskSha256": "cf2462588d2b919624c00b69a48afb1245609f29ef418b7e6039148ed8d34aa4",
+    "reviewedChangePixels": 4335,
+    "replacedPixels": 4335,
+    "uncoveredChangePixels": 0,
+    "coveredPixels": 5678689
+  }
+}

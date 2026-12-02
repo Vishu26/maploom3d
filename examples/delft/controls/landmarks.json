@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Stadhuis van Delft",
+    "file": "../landmarks/0.glb",
+    "at": [
+      -39.55,
+      21.65
+    ],
+    "replaces": [
+      "way/209351406"
+    ],
+    "credit": "Stadhuis modeled from the 3DBAG envelope (3DGI / TU Delft, CC BY 4.0) and W. Bulach, 00 8536 Delft - Niederlande, CC BY-SA 4.0. Mesh and texture adaptation CC BY-SA 4.0. Side and rear finishes inferred. https://commons.wikimedia.org/wiki/File:00_8536_Delft_-_Niederlande.jpg"
+  },
+  {
+    "name": "Nieuwe Kerk lantern and spire",
+    "file": "../landmarks/1.glb",
+    "at": [
+      68.6,
+      -42.1
+    ],
+    "replaces": [],
+    "credit": "Upper Nieuwe Kerk reconstructed from front elevation, public-domain Kirka Delft by Olavfin. Other sides and intermediate heights inferred. https://commons.wikimedia.org/wiki/File:Kirka_Delft.jpg"
+  }
+]

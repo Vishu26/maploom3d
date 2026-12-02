@@ -1,0 +1,3 @@
+# Publish the finished walk
+
+For public static hosting when requested, publish the generated site directory and its needed credits and local runtime files. Use relative paths for modules and data. Keep raw research notes, restricted references, private user media and credentials outside the published tree. A copied `survey-report.json` is a derivative of the supplied report: review it before including it with `--survey-report`. Check the homepage URL and its `world.json` and vendor module anonymously, then start a walk on a clean browser profile. A local `file://` launch cannot serve ES modules and fetched scene data reliably. Keep the public site's source or data distributions and derivative-database offers consistent with each license.

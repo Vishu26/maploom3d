@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#1b201e" />
+    <title>Place Simulator</title>
+    <link rel="stylesheet" href="../../plugins/maploom3d/skills/maploom3d/assets/viewer/style.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <div
+        id="viewport"
+        tabindex="0"
+        aria-label="3D walking scene. Use WASD or the arrow keys to move and turn, Shift to run or pedal faster, Space to jump, C to crouch or stand, and T to switch camera views."
+      ></div>
+      <img id="still" hidden alt="">
+      <div class="vignette" aria-hidden="true"></div>
+      <div id="conditions" aria-label="Local conditions">
+        <span
+          ><span id="clock-place"></span> <span aria-hidden="true">·</span>
+          <time id="campus-time"></time></span
+        ><span id="campus-weather"></span>
+      </div>
+      <section id="title-screen" aria-labelledby="title">
+        <div class="title-menu">
+          <h1 id="title"><span id="place-title"></span> <span>Simulator</span></h1>
+          <div class="menu-buttons">
+            <button class="action main-action" id="play" disabled>Play</button>
+          </div>
+          <div id="load-feedback" data-loading>
+            <span id="load-status" role="status">Loading place…</span>
+            <span class="loading-track" aria-hidden="true"></span>
+          </div>
+
+        </div>
+      </section>
+      <div id="home-foot">
+        <div class="location-switch">
+          <span class="small-label"></span>
+          <div class="place-line">
+            <button id="prev-place" aria-label="Previous starting location">
+              ‹</button
+            ><button id="pick-place" title="Choose a starting location">
+              Starting location</button
+            ><button id="next-place" aria-label="Next starting location">
+              ›
+            </button>
+          </div>
+        </div>
+        <div class="foot-menu">
+          <button id="sound" aria-pressed="false" aria-keyshortcuts="S"><span>Sound off</span> <kbd aria-hidden="true">S</kbd></button>
+          <button data-dialog="map" aria-keyshortcuts="M">Map <kbd aria-hidden="true">M</kbd></button>
+          <button data-dialog="controls" aria-keyshortcuts="H">Controls <kbd aria-hidden="true">H</kbd></button>
+          <button data-dialog="credits" aria-keyshortcuts="C">Credits <kbd aria-hidden="true">C</kbd></button>
+        </div>
+      </div>
+      <section id="hud" hidden aria-label="Simulation controls">
+        <div class="hud-top">
+          <button
+            class="hud-button"
+            id="exit"
+            aria-label="Return to title screen"
+          >
+            ‹ <span>Menu</span></button
+          ><div class="hud-location"><span id="current-place"></span></div>
+        </div>
+        <span class="reticle" aria-hidden="true"></span>
+        <div class="hud-bottom">
+          <button id="mini-map" data-dialog="map" aria-label="Open map" aria-keyshortcuts="M">
+            <span id="mini-clip" aria-hidden="true">
+              <canvas id="mini-chart" width="280" height="280"></canvas>
+              <span id="mini-markers"></span>
+              <span id="mini-north">N</span>
+              <span id="mini-player"></span>
+            </span>
+            <kbd aria-hidden="true">M</kbd>
+          </button>
+          <div class="travel-tools">
+            <button id="perspective" class="hud-button" title="Switch camera (T)" aria-keyshortcuts="T"><span>Third person</span> <kbd aria-hidden="true">T</kbd></button>
+            <button id="pace" class="hud-button" aria-keyshortcuts="B"><span>Walk</span> <kbd aria-hidden="true">B</kbd></button>
+            <button
+              class="hud-button"
+              data-dialog="controls"
+              aria-label="Open controls"
+              aria-keyshortcuts="H"
+            >Controls <kbd aria-hidden="true">H</kbd></button>
+          </div>
+        </div>
+        <div id="stick" aria-label="Touch movement joystick"><span></span></div>
+        <button id="jump" class="hud-button" aria-label="Jump" aria-keyshortcuts="Space">Jump <kbd aria-hidden="true">Space</kbd></button>
+        <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+        <span id="walk-hint" role="status"></span>
+      </section>
+    </main>
+    <dialog id="modal" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button id="close-modal" aria-label="Close menu">×</button>
+      </div>
+      <div id="dialog-content"></div>
+    </dialog>
+    <noscript>Enable JavaScript to walk the scene.</noscript>
+    <script>
+      if (location.protocol === 'file:') document.getElementById('load-status').textContent = 'Serve this folder with python3 -m http.server 8000 --bind 127.0.0.1 and open http://127.0.0.1:8000/';
+    </script>
+    <script type="module" src="../../plugins/maploom3d/skills/maploom3d/assets/viewer/viewer.js"></script>
+  </body>
+</html>

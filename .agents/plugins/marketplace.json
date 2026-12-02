@@ -1,0 +1,10 @@
+{
+  "name": "maploom3d",
+  "interface": {"displayName": "Maploom3D"},
+  "plugins": [{
+    "name": "maploom3d",
+    "source": {"source": "local", "path": "./plugins/maploom3d"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Developer Tools"
+  }]
+}
