@@ -78,7 +78,7 @@ export function interfaceFor(world, sources, routes, base, game) {
       const dl=element('dl',undefined,'controls-list');for(const [action,key] of [['Move and turn','WASD / arrows'],['Look around','Drag'],['Run or pedal faster','Shift'],['Jump','Space'],['Crouch / stand','C'],['Walk / bike','B'],['Camera','T'],['Map','M'],['Return to menu','Esc']])dl.append(element('dt',action),element('dd',key));content.append(dl);
     }
     if(kind==='credits'){
-      content.append(element('p','Single-player simulator built with Maploom3D and the WashU Simulator presentation.'),link('© OpenStreetMap contributors · ODbL','https://www.openstreetmap.org/copyright'),element('p','Terrain · '+world.terrain.mode));
+      content.append(element('p','Built with Maploom3D.'),link('© OpenStreetMap contributors · ODbL','https://www.openstreetmap.org/copyright'),element('p','Terrain · '+world.terrain.mode));
       const credits=[sources.paving?.credit,sources.cityModel?.credit,...(sources.streetViews?.sources||[]).map(s=>s.credit),sources.overhead?.detail?.credit,sources.overhead?.recent?.credit,sources.titlePhotoCredit,...sources.inputs.map(i=>i.credit),...(sources.landmarks||[]).map(m=>m.credit)];
       for(const text of new Set(credits.filter(Boolean)))content.append(element('p',text));
       content.append(link('Scene sources and build record','./sources.json'),element('br'),link('Models, materials and licenses',new URL('../CREDITS.txt',import.meta.url).href),element('br'),link('Terrain provider credits',new URL('../TERRAIN-CREDITS.txt',import.meta.url).href));

@@ -1,16 +1,18 @@
-# Maploom3D
+<p align="center"><img src="plugins/maploom3d/assets/icon.png" width="64" height="64" alt=""></p>
 
-Build a walkable 3D simulation of a real place with Codex or Claude Code. Give it a landmark, neighborhood, or latitude and longitude. It combines surveyed terrain and building geometry with calibrated photography, frames from walking tours, and aerial imagery to build a playable third-person scene. The workflow grew out of the Washington University campus simulator. [Walk through WashU](https://vishu26.github.io/washusim/)
+<h1 align="center">Maploom3D</h1>
 
-## Walk through the Delft example
+<p align="center">Build a walkable 3D model of a real place with Codex or Claude Code.</p>
 
-The repository includes a playable reconstruction of the Markt. From the repository root run `python3 -m http.server 8000 --bind 127.0.0.1` and open **http://127.0.0.1:8000/examples/delft/**. Select **Play** to enter the square. It includes the Stadhuis, the Nieuwe Kerk lantern and spire, photographed shopfronts, local brick paving and a skinned pedestrian with recorded walking and running motion. [Delft sources and reconstruction notes](examples/delft/README.md)
+<p align="center"><a href="#install">Install</a> &nbsp;·&nbsp; <a href="#build-and-refine">Build and refine</a> &nbsp;·&nbsp; <a href="#walk-through-delft">Walk through Delft</a></p>
 
-![Third-person view facing the Stadhuis across the Markt in Delft](examples/delft/walkthrough.jpg)
+![Two views across the Markt toward Delft’s town hall. The photograph on the left shows its stone façade and clock tower. The simulation on the right shows a pedestrian facing the same landmark across the striped paving.](examples/delft/comparison.jpg)
 
-## Install from GitHub
+<p align="center"><em>The Markt, Delft. Street photograph by Szilas (left) and a capture from the playable scene (right).</em> <a href="examples/delft/README.md#credits">Image credits</a></p>
 
-Register this repository as a plugin marketplace and install `maploom3d`.
+## Install
+
+Choose your host, run its two commands, then open a fresh session in your project.
 
 **Codex**
 
@@ -26,35 +28,63 @@ claude plugin marketplace add Vishu26/maploom3d
 claude plugin install maploom3d@maploom3d
 ```
 
-In a fresh session, try this prompt. In Codex, mention `$maploom3d`. In Claude Code, invoke `/maploom3d:maploom3d`.
+<details>
+<summary>Install the two skills directly in a project</summary>
 
-> Build a walkable model of the Markt in Delft, Netherlands, extending 200 metres in each direction. Find the best bare-earth survey and LiDAR for the square. Use street photos and walking footage to model the approach to the Nieuwe Kerk. Show me the scene and identify the details that are still estimates.
+Copy `maploom3d/` and `refine/` from `plugins/maploom3d/skills/` into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Keep the two directories next to each other so they can share the reconstruction and capture tools. [Codex skills](https://developers.openai.com/codex/skills/) · [Claude Code plugins](https://code.claude.com/docs/en/plugins)
 
-The build skill takes that request through source research, construction and visual inspection. It visits street-level viewpoints and repairs visible problems before handing over the first scene. [Build skill](plugins/maploom3d/skills/maploom3d/SKILL.md)
+</details>
 
-## Refine a scene
+## Build and refine
 
-Give the agent a scene and describe anything you want changed. You can attach a screenshot, name a street corner or describe the appearance you want. For an open-ended pass, just name the scene.
+| | Codex | Claude Code |
+| --- | --- | --- |
+| Build a place | `$maploom3d` | `/maploom3d:maploom3d` |
+| Refine a scene | `$refine` | `/maploom3d:refine` |
 
-| | Targeted requests alongside the agent's own review | Open-ended pass |
-|---|---|---|
-| Codex | `$refine ./delft Sharpen the shop signs on the Markt and fix flicker on the church steps.` | `$refine ./delft` |
-| Claude Code | `/maploom3d:refine ./delft Sharpen the shop signs on the Markt and fix flicker on the church steps.` | `/maploom3d:refine ./delft` |
+**For a first build**, give the build skill a place name or coordinates and describe where you want to walk. The agent finds local sources, builds the scene, walks the route in a browser and repairs visible defects before delivery. [Build workflow](plugins/maploom3d/skills/maploom3d/SKILL.md)
 
-The agent checks your requests first, inspects the route for other defects, makes the repairs, and compares matching before-and-after views. Say “only fix the church steps” to limit a pass. You can add a request while work is in progress or run the skill again later. Each pass records your requests, the agent's own findings, what was verified and what still needs work. The journal and captures live beside the generated scene in `.<scene-name>.maploom3d/`. [Refine skill](plugins/maploom3d/skills/refine/SKILL.md)
+> Build the Markt in Delft, Netherlands, extending 200 metres from the square. I want to walk from the town hall to the Nieuwe Kerk. Use street photos and walking footage for the shopfronts along the way.
 
-For standalone use, copy both directories from `plugins/maploom3d/skills/` into `.agents/skills/` (Codex) or `.claude/skills/` (Claude Code) in your project. Keep `maploom3d/` and `refine/` next to each other so they can share the reconstruction and capture tools. [Codex skills](https://developers.openai.com/codex/skills/) · [Claude Code plugins](https://code.claude.com/docs/en/plugins)
+**For another pass**, give the refine skill the scene directory. You can describe a change, attach a screenshot or let the agent choose what to improve. [Refine workflow](plugins/maploom3d/skills/refine/SKILL.md)
 
-## What you get
+> `$refine ./delft` Sharpen the shop signs on the north side of the Markt and fix the flicker on the church steps.
 
-- **A source search.** Geographic catalog queries cover OpenTopography, ArcGIS open-data catalogs, USGS 3DEP in the US, Dutch AHN ground tiles and regional STAC APIs you supply. The agent follows local government, planning, mapping agency and survey leads, checks native resolution, point density, acquisition dates, datum and gaps, and documents its selections. [Survey workflow](plugins/maploom3d/skills/maploom3d/references/surveys.md)
-- **Overhead textures across dates.** The workflow looks for the sharpest local orthophoto or satellite acquisition and the latest clear view. The generator keeps older detail where the site is stable, projects approved current imagery onto changed roofs and ground, and records the capture dates and credits. [Imagery workflow and bake command](plugins/maploom3d/skills/maploom3d/references/overhead.md)
-- **Street-level evidence.** Panoramax sequences, geotagged Commons files and Internet Archive video leads give the agent a starting point. The baker projects selected photos, panoramas and FFmpeg-extracted video frames onto visible walls and combines them in local texture atlases. The workflow follows local-language tours, transit photos, heritage archives and elevations. It ties observations to building sides, camera positions and video timestamps, and records rights before media becomes a texture. [Visual evidence workflow](plugins/maploom3d/skills/maploom3d/references/visual-evidence.md)
-- **A portable scene.** The generator bakes OSM footprints with courtyards, paths, roads, water, green space, mapped trees and street furniture, plus survey or fallback terrain. You start in the WashU-style title screen and walk or cycle as an unbranded Microsoft Rocketbox character with 2K skin, hair and clothing maps, blended locomotion and pedal and foot placement. The shared camera, solar lighting, sky reflections, circular minimap and location search travel with every place. The agent uses local evidence to replace generalized roofs and façades with measured landmarks and checks them at eye level. [Reconstruction](plugins/maploom3d/skills/maploom3d/references/reconstruction.md) · [World building](plugins/maploom3d/skills/maploom3d/references/world.md)
+The agent checks your requests first and also inspects the route for issues it finds independently. Say “only fix the steps” to narrow the scope. You can add requests mid-pass or run the skill again later. Matched before-and-after views and a record of verified and outstanding items live beside the scene in `.<scene-name>.maploom3d/`.
 
-## Run the tools directly
+## Walk through Delft
 
-From a clone, use Python 3.9 or later. Discovery and the fallback build use the standard library. Install `rasterio`, `numpy` and `Pillow` for survey and image ingestion. Video inputs use FFmpeg. [Photographic façades, surveyed buildings and ground materials](plugins/maploom3d/skills/maploom3d/references/street-capture.md)
+The repository includes a playable example. Cross the Markt on foot or by bicycle to see the reconstructed Stadhuis, the Nieuwe Kerk spire and shopfronts textured from street photographs. [Reconstruction notes and source coverage](examples/delft/README.md)
+
+From the repository root, start the local server.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open **[the Delft scene](http://127.0.0.1:8000/examples/delft/)** and select **Play**.
+
+| Move and turn | Walk or cycle | Switch perspective | Open the map |
+| --- | --- | --- | --- |
+| <kbd>WASD</kbd> or arrows | <kbd>B</kbd> | <kbd>T</kbd> | <kbd>M</kbd> |
+
+On touchscreens, use the joystick to move and drag to look around.
+
+## How a place takes shape
+
+| Layer | What Maploom3D uses |
+| --- | --- |
+| **Terrain and heights** | The agent compares local government surveys, LiDAR and bare-earth elevation models by resolution, date, datum and coverage. Catalogs include USGS 3DEP, Dutch AHN and OpenTopography. [Survey discovery](plugins/maploom3d/skills/maploom3d/references/surveys.md) |
+| **Streets and buildings** | OpenStreetMap supplies footprints, courtyards, paths, water, trees and amenities. Where measured geometry is available, it supplies building heights and roof planes. [Geometry and reconstruction](plugins/maploom3d/skills/maploom3d/references/reconstruction.md) |
+| **Aerial imagery** | A sharp orthophoto can preserve paving and roof detail for years. The agent checks a recent satellite or aerial view and updates areas where it confirms a change. [Overhead imagery](plugins/maploom3d/skills/maploom3d/references/overhead.md) |
+| **Street-level detail** | Geotagged photographs, Panoramax sequences, local archives and timestamped walking footage show what a pedestrian sees. Registered images become façade and paving textures. [Visual sources](plugins/maploom3d/skills/maploom3d/references/visual-evidence.md) · [Photo projection](plugins/maploom3d/skills/maploom3d/references/street-capture.md) |
+
+The browser viewer brings these layers together with a third-person character, walking and cycling controls, a searchable map, and sunlight calculated for the place and time. Source records distinguish measured surfaces from estimates. [Viewer and visual checks](plugins/maploom3d/skills/maploom3d/references/world.md)
+
+<details>
+<summary><strong>Run the discovery and build scripts directly</strong></summary>
+
+Use Python 3.9 or later. Discovery and a fallback build use the standard library. Survey and image inputs need `rasterio`, `numpy` and `Pillow`. Video inputs also need FFmpeg.
 
 ```sh
 skill=plugins/maploom3d/skills/maploom3d
@@ -62,7 +92,7 @@ python3 "$skill/scripts/discover.py" --center 52.0117 4.3592 --country NL \
   --jurisdiction 'Delft, Netherlands' --radius 200 --out delft-research.json
 ```
 
-Inspect `surveyCandidates`, `overheadCandidates` and `visualCandidates`. Confirm the selected DTM covers the route and crop or mosaic it as `terrain.tif`. The report records catalog failures and outstanding local searches. Fill in `selection` and `visualEvidence` as you review sources.
+Review `surveyCandidates`, `overheadCandidates` and `visualCandidates`. Record the chosen sources in `selection` and `visualEvidence`. The report also lists catalog failures and outstanding local searches. For the build below, crop or mosaic your selected bare-earth survey to `terrain.tif` and supply its attribution.
 
 ```sh
 python3 "$skill/scripts/build.py" --center 52.0117 4.3592 --radius 200 \
@@ -71,10 +101,12 @@ python3 "$skill/scripts/build.py" --center 52.0117 4.3592 --radius 200 \
 python3 -m http.server 8000 --bind 127.0.0.1 --directory delft
 ```
 
-Open `http://127.0.0.1:8000/` and select **Play**. Walk or turn with WASD or arrows, switch to the bicycle with **B**, change between first and third person with **T**, and open the searchable map with **M**. Touch devices have a joystick, drag-to-look and on-screen controls. To preview the area before obtaining a fine survey, omit `--dem` and `--dem-credit`. That fetches Mapzen terrain and labels it in `sources.json`.
+Open `http://127.0.0.1:8000/` and select **Play**. To preview the area with Mapzen terrain, omit `--dem` and `--dem-credit`. The generator records the terrain source in `sources.json`.
 
-Named places work with `--place 'Markt, Delft, Netherlands'` in either script. If the name has multiple matches, the script lists coordinates and accepts `--match N`. Local OSM exports, HGT or GeoTIFF support offline builds. Each build writes to a new directory. Each live input is cached with provenance; use a new `--cache` directory to refresh a survey. Both scripts expose their full options with `--help`.
+Both scripts accept `--place 'Markt, Delft, Netherlands'` in place of coordinates and `--match N` to choose among results. Local OSM exports and HGT or GeoTIFF inputs support offline builds. Each build writes a new directory. Live inputs are cached with provenance. Set a fresh `--cache` directory to refresh them, or run either script with `--help` for all options.
 
-## License and data
+</details>
 
-Maploom3D's code and instructions are MIT licensed. The example photography, data and adapted assets carry their individual credits and licenses in the example. The Rocketbox avatar and animations carry Microsoft’s MIT notice. The bundled Three.js r160 runtime carries the upstream MIT notice. Reusable material and foliage scans are credited to Poly Haven (CC0). Generated scenes preserve OpenStreetMap and terrain credits. Survey rasters, photography, footage and derived assets retain their own licenses. [Viewer credits](plugins/maploom3d/skills/maploom3d/assets/viewer/CREDITS.txt) · [MIT license](LICENSE) · [Three.js notice](plugins/maploom3d/skills/maploom3d/assets/viewer/vendor/THREE-LICENSE.txt) · [OpenStreetMap data](https://www.openstreetmap.org/copyright) · [Terrain providers](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
+## License and credits
+
+Maploom3D’s code and skills use the MIT license. Three.js and Microsoft’s Rocketbox character include their MIT notices. Material and foliage scans come from Poly Haven (CC0). The Delft photographs, surveying data and derived assets have individual credits and licenses, and generated scenes retain OpenStreetMap and terrain attributions. [MIT license](LICENSE) · [Viewer credits](plugins/maploom3d/skills/maploom3d/assets/viewer/CREDITS.txt) · [Delft data and photography](examples/delft/README.md#credits)

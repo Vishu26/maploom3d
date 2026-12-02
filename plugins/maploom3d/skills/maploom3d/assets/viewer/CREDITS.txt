@@ -1,5 +1,5 @@
-Maploom3D uses the single-player presentation, bicycle, controls, atmospheric scattering and branching tree models developed for WashU Simulator by Vishu26.
-https://vishu26.github.io/washusim/
+Single-player presentation, bicycle, controls, atmospheric scattering and branching tree models by Vishu26.
+https://github.com/Vishu26
 
 Traveler mesh, clothing, skin and hair maps and locomotion clips adapted from Microsoft Rocketbox (Male_Adult_06). Copyright (c) 2020 Microsoft, MIT. Conversion, jump and cycling poses and foot placement adapted for Maploom3D. See assets/avatar/LICENSE.txt.
 https://github.com/microsoft/Microsoft-Rocketbox

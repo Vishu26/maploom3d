@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "maploom3d",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Autonomously build and iteratively refine walkable real-world places from surveys, street photography and footage.",
   "extensions": {
     "com.openai": {
